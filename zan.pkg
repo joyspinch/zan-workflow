@@ -5,7 +5,7 @@ description = "Headless zero-GUI DAG workflow runtime for ZanWorkflowGraph v1 IR
 author = "Zan Team"
 license = "MIT"
 catalog = "Zan.Workflow"
-capabilities = ["File", "Native"]
+capabilities = ["File", "Native", "Net"]
 
 [dependencies]
 Zan.Json = { version = "^1.0.0", source = "github:joyspinch/zan-json#main" }
