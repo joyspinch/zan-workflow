@@ -1,0 +1,20 @@
+{
+  "conformance_workflow_runtime": {
+    "env": {
+      "ZAN_RT_HARD": "1"
+    },
+    "flags": [
+      "-g",
+      "--strict-runtime",
+      "--check-leaks",
+      "--arc-guard"
+    ],
+    "out": "tests/conformance/workflow_runtime.out",
+    "src": "tests/conformance/workflow_runtime_test.zan"
+  },
+  "workflow_runtime_test": {
+    "arc": true,
+    "out": "tests/conformance/workflow_runtime_test.out",
+    "src": "tests/conformance/workflow_runtime_test.zan"
+  }
+}
