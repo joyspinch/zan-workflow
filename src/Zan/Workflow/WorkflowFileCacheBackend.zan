@@ -37,7 +37,7 @@ public class WorkflowFileCacheBackend : IWorkflowCacheBackend {
         this.diskMap.Clear();
         this.loaded = true;
         if (this.filePath != "" && File.Exists(this.filePath)) {
-            File.Delete(this.filePath);
+            try { File.Delete(this.filePath); } catch (Exception) { }
         }
     }
 
@@ -45,6 +45,8 @@ public class WorkflowFileCacheBackend : IWorkflowCacheBackend {
         if (this.loaded) { return; }
         this.loaded = true;
         if (this.filePath == "" || !File.Exists(this.filePath)) { return; }
+        long size = File.GetSize64(this.filePath);
+        if (size <= 0L || size > 33554432L) { return; }
         string text = "";
         try { text = File.ReadAllText(this.filePath); } catch (Exception) { return; }
         if (text == null || text.Trim() == "") { return; }
