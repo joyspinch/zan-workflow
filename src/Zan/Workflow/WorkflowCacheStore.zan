@@ -113,7 +113,7 @@ public class WorkflowCacheStore {
         StringBuilder sb = new StringBuilder();
         for (int shift = 60; shift >= 0; shift = shift - 4) {
             int nib = (int)((h >> shift) & 15UL);
-            sb.Append(hexChars.Substring(nib, 1));
+            sb.Append(hexChars, nib, 1);
         }
         return sb.ToString();
     }
