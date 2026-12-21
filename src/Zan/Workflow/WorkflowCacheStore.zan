@@ -74,7 +74,7 @@ public class WorkflowCacheStore {
     private static void AppendSortedDict(StringBuilder sb, Dict<string, string> dict) {
         if (dict == null || dict.Count == 0) { return; }
         List<string> keys = new List<string>();
-        foreach (string k in dict.Keys) { keys.Add(k); }
+        foreach (string k in dict) { keys.Add(k); }
         // 简单插入排序（参数通常 < 20 项，零分配且确定性）。
         for (int i = 1; i < keys.Count; i = i + 1) {
             string cur = keys[i];

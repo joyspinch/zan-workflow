@@ -79,7 +79,7 @@ public class WorkflowFileCacheBackend {
         StringBuilder sb = new StringBuilder();
         JsonWriter w = new JsonWriter(sb);
         w.WriteStartObject();
-        foreach (string nid in this.diskMap.Keys) {
+        foreach (string nid in this.diskMap) {
             WorkflowCacheEntry e = this.diskMap[nid];
             if (e == null) { continue; }
             w.WritePropertyName(nid);
@@ -88,7 +88,7 @@ public class WorkflowFileCacheBackend {
             w.WriteProperty("preview", e.Preview);
             w.WritePropertyName("outputs");
             w.WriteStartObject();
-            foreach (string ok in e.Outputs.Keys) {
+            foreach (string ok in e.Outputs) {
                 w.WriteProperty(ok, e.Outputs[ok]);
             }
             w.WriteEndObject();
