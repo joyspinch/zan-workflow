@@ -7,14 +7,14 @@ namespace Zan.Workflow;
 // 确定性节点产物缓存存储：基于 FNV-1a 64-bit 哈希，按节点类型、排序参数与上游签名计算键。
 public class WorkflowCacheStore {
     private Dict<string, WorkflowCacheEntry> entries;
-    private IWorkflowCacheBackend backend;
+    private WorkflowFileCacheBackend backend;
 
     public WorkflowCacheStore() {
         this.entries = new Dict<string, WorkflowCacheEntry>();
         this.backend = null;
     }
 
-    public WorkflowCacheStore SetBackend(IWorkflowCacheBackend cacheBackend) {
+    public WorkflowCacheStore SetBackend(WorkflowFileCacheBackend cacheBackend) {
         this.backend = cacheBackend;
         return this;
     }

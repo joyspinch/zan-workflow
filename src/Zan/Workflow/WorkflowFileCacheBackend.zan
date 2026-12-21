@@ -7,7 +7,7 @@ using Zan.Json;
 namespace Zan.Workflow;
 
 // 零外部依赖的本地 JSON 文件缓存后端：将节点确定性产物落盘，进程重启后仍可断点续跑。
-public class WorkflowFileCacheBackend : IWorkflowCacheBackend {
+public class WorkflowFileCacheBackend {
     private string filePath;
     private Dict<string, WorkflowCacheEntry> diskMap;
     private bool loaded;
@@ -18,7 +18,7 @@ public class WorkflowFileCacheBackend : IWorkflowCacheBackend {
         this.loaded = false;
     }
 
-    public WorkflowCacheEntry Load(string nodeId, string cacheKey) {
+    public virtual WorkflowCacheEntry Load(string nodeId, string cacheKey) {
         this.EnsureLoaded();
         if (nodeId == null || !this.diskMap.ContainsKey(nodeId)) { return null; }
         WorkflowCacheEntry e = this.diskMap[nodeId];
@@ -26,14 +26,14 @@ public class WorkflowFileCacheBackend : IWorkflowCacheBackend {
         return null;
     }
 
-    public void Save(string nodeId, WorkflowCacheEntry entry) {
+    public virtual void Save(string nodeId, WorkflowCacheEntry entry) {
         this.EnsureLoaded();
         if (nodeId == null || nodeId == "" || entry == null) { return; }
         this.diskMap[nodeId] = entry;
         this.Flush();
     }
 
-    public void Clear() {
+    public virtual void Clear() {
         this.diskMap.Clear();
         this.loaded = true;
         if (this.filePath != "" && File.Exists(this.filePath)) {
