@@ -3,7 +3,7 @@ namespace_root = "Zan.Workflow"
 version = "1.0.0"
 description = "Headless zero-GUI DAG workflow runtime for ZanWorkflowGraph v1 IR: pluggable node runners, deterministic hash cache resume, topological scheduling, and SSE event streaming"
 author = "Zan Team"
-license = "MIT"
+license = "LicenseRef-Zan-MIT-Custom"
 catalog = "Zan.Workflow"
 capabilities = ["File"]
 
