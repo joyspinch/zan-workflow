@@ -87,8 +87,8 @@ public class WorkflowRunner {
                 break;
             }
             string nid = order[i];
-            if (!nodeMap.ContainsKey(nid)) { continue; }
-            WorkflowSpecNode node = nodeMap[nid];
+            WorkflowSpecNode node = null;
+            if (!nodeMap.TryGetValue(nid, out node)) { continue; }
 
             if (this.HasFailedUpstream(nid, edges, failedNodes)) {
                 failedNodes[nid] = true;
@@ -103,14 +103,16 @@ public class WorkflowRunner {
             for (int eIdx = 0; eIdx < edges.Count; eIdx = eIdx + 1) {
                 WorkflowSpecEdge e = edges[eIdx];
                 if (e.ToNode != nid) { continue; }
-                string uKey = keysByNode.ContainsKey(e.FromNode) ? keysByNode[e.FromNode] : "";
+                string uKey = "";
+                if (!keysByNode.TryGetValue(e.FromNode, out uKey)) { uKey = ""; }
                 upKeys[e.ToPort + "<-" + e.FromNode + "." + e.FromPort] = uKey;
-                if (outputsByNode.ContainsKey(e.FromNode)) {
-                    Dict<string, string> srcOut = outputsByNode[e.FromNode];
-                    if (srcOut.ContainsKey(e.FromPort)) {
-                        inputs[e.ToPort] = srcOut[e.FromPort];
-                    } else if (srcOut.ContainsKey("default")) {
-                        inputs[e.ToPort] = srcOut["default"];
+                Dict<string, string> srcOut = null;
+                if (outputsByNode.TryGetValue(e.FromNode, out srcOut)) {
+                    string portVal = null;
+                    if (srcOut.TryGetValue(e.FromPort, out portVal)) {
+                        inputs[e.ToPort] = portVal;
+                    } else if (srcOut.TryGetValue("default", out portVal)) {
+                        inputs[e.ToPort] = portVal;
                     }
                 }
             }
@@ -194,8 +196,8 @@ public class WorkflowRunner {
     }
 
     private static int ParseRetries(Dict<string, string> nodeParams) {
-        if (nodeParams == null || !nodeParams.ContainsKey("retries")) { return 0; }
-        string raw = nodeParams["retries"];
+        string raw = null;
+        if (nodeParams == null || !nodeParams.TryGetValue("retries", out raw)) { return 0; }
         if (raw == null || raw == "") { return 0; }
         int val = JsonValue.IntOf(raw);
         if (val < 0) { return 0; }
@@ -204,8 +206,9 @@ public class WorkflowRunner {
     }
 
     private WorkflowNodeResult InvokeRunner(WorkflowSpecNode node, WorkflowRunContext ctx) {
-        if (this.runners.ContainsKey(node.Kind)) {
-            return this.runners[node.Kind].Execute(ctx);
+        IWorkflowNodeRunner runner = null;
+        if (this.runners.TryGetValue(node.Kind, out runner)) {
+            return runner.Execute(ctx);
         }
         if (this.defaultRunner != null) {
             return this.defaultRunner.Execute(ctx);
@@ -336,8 +339,9 @@ public class WorkflowRunner {
                 string nid = layer[i];
                 for (int j = 0; j < edges.Count; j = j + 1) {
                     WorkflowSpecEdge e = edges[j];
-                    if (e.FromNode == nid && indeg.ContainsKey(e.ToNode)) {
-                        int d = indeg[e.ToNode] - 1;
+                    int curDeg = 0;
+                    if (e.FromNode == nid && indeg.TryGetValue(e.ToNode, out curDeg)) {
+                        int d = curDeg - 1;
                         indeg[e.ToNode] = d > 0 ? d : 0;
                     }
                 }

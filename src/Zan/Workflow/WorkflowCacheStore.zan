@@ -34,8 +34,8 @@ public class WorkflowCacheStore {
 
     public WorkflowCacheEntry TryGet(string nodeId, string cacheKey) {
         if (nodeId == null) { return null; }
-        if (this.entries.ContainsKey(nodeId)) {
-            WorkflowCacheEntry entry = this.entries[nodeId];
+        WorkflowCacheEntry entry = null;
+        if (this.entries.TryGetValue(nodeId, out entry)) {
             if (entry != null && entry.CacheKey == cacheKey) { return entry; }
         }
         if (this.backend != null) {

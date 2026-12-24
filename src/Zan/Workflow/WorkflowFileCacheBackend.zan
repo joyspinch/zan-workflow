@@ -20,8 +20,8 @@ public class WorkflowFileCacheBackend {
 
     public virtual WorkflowCacheEntry Load(string nodeId, string cacheKey) {
         this.EnsureLoaded();
-        if (nodeId == null || !this.diskMap.ContainsKey(nodeId)) { return null; }
-        WorkflowCacheEntry e = this.diskMap[nodeId];
+        WorkflowCacheEntry e = null;
+        if (nodeId == null || !this.diskMap.TryGetValue(nodeId, out e)) { return null; }
         if (e != null && e.CacheKey == cacheKey) { return e; }
         return null;
     }

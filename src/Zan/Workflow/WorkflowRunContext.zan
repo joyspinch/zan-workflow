@@ -43,15 +43,17 @@ public class WorkflowRunContext {
     }
 
     public string GetParam(string key, string dflt) {
-        if (key != null && this.Params.ContainsKey(key)) {
-            return this.Params[key];
+        string val = null;
+        if (key != null && this.Params.TryGetValue(key, out val)) {
+            return val;
         }
         return dflt;
     }
 
     public string GetInput(string portId, string dflt) {
-        if (portId != null && this.Inputs.ContainsKey(portId)) {
-            return this.Inputs[portId];
+        string val = null;
+        if (portId != null && this.Inputs.TryGetValue(portId, out val)) {
+            return val;
         }
         return dflt;
     }
