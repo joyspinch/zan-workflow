@@ -37,7 +37,7 @@ public class WorkflowFileCacheBackend {
         this.diskMap.Clear();
         this.loaded = true;
         if (this.filePath != "" && File.Exists(this.filePath)) {
-            try { File.Delete(this.filePath); } catch (Exception) { }
+            try { File.Delete(this.filePath); } catch (Exception catchEx) { Console.ErrorWriteLine("[WorkflowFileCacheBackend] " + catchEx.Message); }
         }
     }
 
